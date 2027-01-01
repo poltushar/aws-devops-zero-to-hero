@@ -1,10 +1,17 @@
 #!/bin/bash
 set -e
 
-IMAGE_NAME="tusharpol/simple-python-app:latest:latest"
+# Pull Docker image from Docker Hub
+docker pull tusharpol/simple-python-app:latest
 
-# Pull the Docker image from Docker Hub
-docker pull $IMAGE_NAME
+# Remove existing container if present
+docker stop simple-python-app || true
+docker rm simple-python-app || true
 
-# Run the Docker image as a container
-docker run -d -p 5000:5000 $IMAGE_NAME
+# Start new container
+docker run -d \
+  --name simple-python-app \
+  -p 5000:5000 \
+  tusharpol/simple-python-app:latest
+
+echo "Application deployed successfully!"
