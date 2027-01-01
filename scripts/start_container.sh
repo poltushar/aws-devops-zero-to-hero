@@ -5,4 +5,4 @@ set -e
 docker pull tusharpol/simple-python-app:latest
 
 # Run the Docker image as a container
-docker run -d -p 5000:5000 docker pull tusharpol/simple-python-app
+docker run -d -p 5000:5000 tusharpol/simple-python-app
